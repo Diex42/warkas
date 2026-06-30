@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+
+    --color-main-yellow: #fdb92a; 
+    --color-main-black: #4c4d4f; 
+
+    --font-heading: "Nulshock", sans-serif;
+    --font-text: "Barlow", sans-serif;
+}
+
+@font-face {
+  font-family: 'Nulshock';
+  /* Format kısmına dikkat: ttf için 'truetype' yazılır */
+  src: url('./assets/fonts/nulshock bd.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+
+
+  
+  /* 1. Sonsuz Kayan Yazı (Marquee) Animasyonu */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    display: flex;
+    animation: marquee 10s linear infinite; 
+  }
+
+  @keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 3. Fade In (Yavaşça görünme) */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* 4. Fade In Up (Aşağıdan yukarı gelerek görünme - Ürün görseli için) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1.0); /* Scale 1.1 korundu */
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+.gray-logo {
+  filter: grayscale(100%); /* Tamamen siyah beyaz */
+  opacity: 0.5; /* Yarım şeffaflık */
+  transition: all 0.5s ease; /* Yumuşak geçiş */
+}
+
+/* Parent element (grup) üzerine gelindiğinde */
+.group:hover .gray-logo {
+  filter: grayscale(0%); /* Renkli hale dön */
+  opacity: 1; /* Tam görünürlük */
+  transform: scale(1.1); /* Hafif büyütme */
+}
+
+@keyframes flash-custom {
+  0%, 100% { opacity: 0; }
+  6% { opacity: 1; }
+  12% { opacity: 0; }
+  18% { opacity: 1; }
+  24% { opacity: 0; }
+}
+
+.animate-flash-4s {
+  animation: flash-custom 4s linear infinite;
+}
